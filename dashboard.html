@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dasbor IT - Rumah Sakit</title>
+    <link rel="stylesheet" href="style.css?v=1.11">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="header">
+                <div>
+                    <h1>Ringkasan Laporan IT</h1>
+                </div>
+                <div class="user-info">
+                    <span id="userDisplay">👤 Staf IT</span>
+                    <button class="btn-logout" onclick="logout()">Logout</button>
+                </div>
+            </div>
+
+            <!-- Top Navigation Tabs (Replacement for Sidebar) -->
+            <div class="top-nav">
+                <button class="nav-tab active" onclick="showSection('dashboard')">📊 Ringkasan</button>
+                <button class="nav-tab" onclick="showSection('laporan')">📋 Daftar Laporan</button>
+            </div>
+
+            <!-- Dashboard Section -->
+            <div id="dashboardSection">
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon blue">
+                            📝
+                        </div>
+                        <div class="stat-details">
+                            <h3 id="totalLaporan">0</h3>
+                            <p>Total Laporan</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon yellow">
+                            ⏳
+                        </div>
+                        <div class="stat-details">
+                            <h3 id="pendingLaporan">0</h3>
+                            <p>Menunggu</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon blue">
+                            🔧
+                        </div>
+                        <div class="stat-details">
+                            <h3 id="progressLaporan">0</h3>
+                            <p>Sedang Diproses</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon green">
+                            ✅
+                        </div>
+                        <div class="stat-details">
+                            <h3 id="completedLaporan">0</h3>
+                            <p>Selesai</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Section -->
+                <div class="content-card">
+                    <h2>📈 Statistik Laporan per Kategori</h2>
+                    <div id="kategoriStats" class="stats-grid">
+                        <!-- Will be populated by JavaScript -->
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <h2>🕒 Laporan Terbaru</h2>
+                    <div class="table-container">
+                        <table id="recentReportsTable">
+                            <thead>
+                                <tr>
+                                    <th>No. Tiket</th>
+                                    <th>Tanggal</th>
+                                    <th>Pelapor</th>
+                                    <th>Unit</th>
+                                    <th>Kategori</th>
+                                    <th>Prioritas</th>
+                                    <th>Status</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td colspan="8" class="loading">Memuat data...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Laporan Section -->
+            <div id="laporanSection" class="hidden">
+                <div class="content-card">
+                    <div class="section-header">
+                        <h2>📋 Semua Laporan</h2>
+                        <button class="btn-primary" onclick="loadReports()">🔄 Refresh</button>
+                    </div>
+
+                    <!-- Filter Section -->
+                    <div class="filter-section">
+                        <div class="form-group filter-item">
+                            <input type="text" id="searchInput" placeholder="🔍 Cari laporan..."
+                                onkeyup="filterReports()">
+                        </div>
+
+                        <div class="form-group filter-item-small">
+                            <select id="statusFilter" onchange="filterReports()">
+                                <option value="">📊 Semua Status</option>
+                                <option value="Pending">⏳ Menunggu</option>
+                                <option value="In Progress">🔧 Diproses</option>
+                                <option value="Completed">✅ Selesai</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="table-container">
+                        <table id="allReportsTable">
+                            <thead>
+                                <tr>
+                                    <th>No. Tiket</th>
+                                    <th>Tanggal</th>
+                                    <th>Pelapor</th>
+                                    <th>Unit</th>
+                                    <th>Kategori</th>
+                                    <th>Deskripsi</th>
+                                    <th>Prioritas</th>
+                                    <th>Status</th>
+                                    <th>Ditangani Oleh</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td colspan="10" class="loading">Memuat data...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal Update Status -->
+    <div id="updateModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>📝 Update Status Laporan</h2>
+                <span class="close" onclick="closeModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="updateForm">
+                    <input type="hidden" id="updateNoTiket">
+
+                    <div class="form-group">
+                        <label>📊 Status *</label>
+                        <select id="updateStatus" required>
+                            <option value="Pending">⏳ Menunggu (Pending)</option>
+                            <option value="In Progress">🔧 Diproses (In Progress)</option>
+                            <option value="Completed">✅ Selesai (Completed)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>👤 Ditangani Oleh *</label>
+                        <input type="text" id="updateDitanganiOleh" required placeholder="Nama petugas IT">
+                    </div>
+
+                    <div class="form-group">
+                        <label>🔧 Solusi/Tindakan</label>
+                        <textarea id="updateSolusi" rows="3"
+                            placeholder="Jelaskan solusi atau tindakan yang dilakukan"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>📝 Keterangan</label>
+                        <textarea id="updateKeterangan" rows="2"
+                            placeholder="Keterangan tambahan (opsional)"></textarea>
+                    </div>
+
+                    <div class="modal-actions">
+                        <button type="submit" class="btn-primary">💾 Update</button>
+                        <button type="button" class="btn-danger" onclick="closeModal()">✖️ Batal</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="dashboard.js?v=1.11"></script>
+</body>
+
+</html>

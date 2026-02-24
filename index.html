@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Sistem Laporan IT Rumah Sakit</title>
+    <link rel="stylesheet" href="style.css?v=2.2">
+</head>
+
+<body>
+    <div class="login-container">
+        <div class="login-box">
+            <div class="logo-section">
+                <h1>IT SUPPORT</h1>
+                <h2>RSUD KABUPATEN MELAWI</h2>
+                <img src="logo.png?v=2" alt="Logo IT Support" class="login-logo">
+            </div>
+
+            <form id="loginForm">
+                <h2>Login</h2>
+
+                <div class="form-group">
+                    <label for="role">Login Sebagai:</label>
+                    <select id="role" required>
+                        <option value="">-- Pilih Role --</option>
+                        <option value="petugas">Petugas</option>
+                        <option value="it">Staf IT</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password:</label>
+                    <input type="password" id="password" required placeholder="Masukkan password"
+                        autocomplete="current-password">
+                </div>
+
+                <!-- CAPTCHA Sederhana -->
+                <div class="form-group captcha-group">
+                    <label for="captchaInput">Verifikasi CAPTCHA:</label>
+                    <div class="captcha-wrapper">
+                        <div class="captcha-question" id="captchaQuestion">
+                            <span id="captchaText">5 + 3 = ?</span>
+                            <button type="button" class="captcha-refresh" id="refreshCaptcha"
+                                title="Refresh CAPTCHA">🔄</button>
+                        </div>
+                        <input type="text" id="captchaInput" placeholder="Masukkan jawaban" required autocomplete="off">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-login">Login</button>
+
+                <div id="errorMsg" class="error-msg"></div>
+                <div id="successMsg" class="success-msg"></div>
+            </form>
+        </div>
+    </div>
+
+    <script src="login.js?v=1.9"></script>
+</body>
+
+</html>

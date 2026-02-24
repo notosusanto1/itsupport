@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Laporan IT - Rumah Sakit</title>
+    <link rel="stylesheet" href="style.css?v=1.5">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="header">
+                <div>
+                    <h1>Form Laporan IT</h1>
+                </div>
+                <div class="user-info">
+                    <span id="userDisplay">👤 Petugas</span>
+                    <button class="btn-logout" onclick="logout()">Logout</button>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <div id="alertMsg" style="display:none;"></div>
+
+                <form id="laporanForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="namaPelapor">👤 Nama Pelapor *</label>
+                            <input type="text" id="namaPelapor" required placeholder="Masukkan nama lengkap">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="unitBagian">🏢 Unit/Bagian *</label>
+                            <select id="unitBagian" required>
+                                <option value="">-- Pilih Unit --</option>
+                                <option value="IGD">🚑 IGD</option>
+                                <option value="Rawat Inap">🛏️ Rawat Inap</option>
+                                <option value="Rawat Jalan">🚶 Rawat Jalan</option>
+                                <option value="VK">🤰 VK (Persalinan)</option>
+                                <option value="Perinatologi">👶 Perinatologi</option>
+                                <option value="OK">🏥 OK (Kamar Operasi)</option>
+                                <option value="Farmasi">💊 Farmasi</option>
+                                <option value="Laboratorium">🔬 Laboratorium</option>
+                                <option value="Radiologi">📷 Radiologi</option>
+                                <option value="Kasir">💰 Kasir</option>
+                                <option value="Administrasi">📋 Administrasi</option>
+                                <option value="Rekam Medis">📁 Rekam Medis</option>
+                                <option value="Gizi">🥗 Gizi</option>
+                                <option value="Lainnya">📦 Lainnya</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="kategoriMasalah">🔧 Kategori Masalah *</label>
+                            <select id="kategoriMasalah" required>
+                                <option value="">-- Pilih Kategori --</option>
+                                <option value="Hardware">💻 Hardware</option>
+                                <option value="Software">⚙️ Software</option>
+                                <option value="Jaringan">🌐 Jaringan</option>
+                                <option value="SIMRS KHANZA">🏥 SIMRS KHANZA</option>
+                                <option value="Printer">🖨️ Printer</option>
+                                <option value="Lainnya">📦 Lainnya</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="subKategori">📌 Sub Kategori</label>
+                            <select id="subKategori">
+                                <option value="">-- Pilih Sub Kategori --</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="tingkatPrioritas">⚠️ Tingkat Prioritas *</label>
+                            <select id="tingkatPrioritas" required>
+                                <option value="">-- Pilih Prioritas --</option>
+                                <option value="Critical">🔴 Kritis (Segera)</option>
+                                <option value="High">🟠 Tinggi (High)</option>
+                                <option value="Medium">🟡 Sedang (Medium)</option>
+                                <option value="Low">🟢 Rendah (Low)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>📸 Foto Bukti (Maks. 3 Foto)</label>
+                            <div style="display: flex; gap: 10px; margin-bottom: 10px;">
+                                <button type="button" onclick="document.getElementById('fotoInput').click()"
+                                    class="btn-secondary" style="flex: 1;">
+                                    📁 Pilih File
+                                </button>
+                                <button type="button" onclick="openCamera()" class="btn-secondary" style="flex: 1;">
+                                    📷 Ambil Foto
+                                </button>
+                            </div>
+                            <input type="file" id="fotoInput" accept="image/*" multiple style="display: none;">
+                            <div id="imagePreviewContainer"></div>
+                            <small class="text-muted">Pilih dari galeri atau ambil foto langsung dengan kamera.</small>
+                            <input type="hidden" id="linkFoto">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="deskripsiMasalah">📝 Deskripsi Masalah *</label>
+                        <textarea id="deskripsiMasalah" rows="4" required
+                            placeholder="Jelaskan masalah yang terjadi secara detail..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-primary">
+                        <span id="btnText">📤 Kirim Laporan</span>
+                    </button>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <!-- Camera Modal -->
+    <div id="cameraModal"
+        style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); z-index: 9999; justify-content: center; align-items: center; backdrop-filter: blur(10px);">
+        <div style="position: relative; max-width: 640px; width: 90%;">
+            <button onclick="closeCamera()"
+                style="position: absolute; top: -50px; right: 0; background: #ef4444; color: white; border: none; padding: 12px 24px; border-radius: 12px; cursor: pointer; font-size: 16px; font-weight: 700; box-shadow: 0 4px 6px rgba(0,0,0,0.3); transition: all 0.3s;">
+                ✕ Tutup
+            </button>
+            <video id="cameraVideo" autoplay playsinline
+                style="width: 100%; border-radius: 16px; background: #000; box-shadow: 0 20px 25px rgba(0,0,0,0.5);"></video>
+            <canvas id="cameraCanvas" style="display: none;"></canvas>
+            <div style="margin-top: 20px; text-align: center;">
+                <button onclick="capturePhoto()"
+                    style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: white; border: none; padding: 16px 40px; border-radius: 12px; cursor: pointer; font-size: 18px; font-weight: 800; box-shadow: 0 10px 15px rgba(16, 185, 129, 0.3); transition: all 0.3s;">
+                    📸 Ambil Foto
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="input.js?v=1.5"></script>
+</body>
+
+</html>
